@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Explora el futuro</title>
+<style>
+:root{
+ --bg:#080d0b;--panel:#101a15;--panel2:#15231b;
+ --green:#20d477;--yellow:#f2c94c;--white:#f2f5f2;
+ --muted:#a5b4aa;--line:#26382d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);
+font-family:Arial,Helvetica,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#080d0bf2;
+border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1250px;margin:auto;padding:15px 22px;
+display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:var(--green)}
+.logo span{color:var(--yellow)}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:var(--muted);
+padding:10px 12px;border-radius:8px;font-size:13px}
+nav button:hover,nav button.active{background:#183323;color:var(--green)}
+main{max-width:1250px;margin:auto;padding:28px 22px 70px}
+.page{display:none;animation:appear .3s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{min-height:420px;border:1px solid var(--line);border-radius:22px;
+padding:55px 38px;display:flex;align-items:center;
+background:radial-gradient(ellipse at 85% 30%,#174b2c 0%,transparent 45%),
+linear-gradient(130deg,#101b14,#080d0b)}
+.hero-content{max-width:720px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:16px 0}
+h1 span,.highlight{color:var(--yellow)}
+h2{font-size:30px;margin:0 0 12px}
+h3{margin:8px 0}
+p{color:var(--muted);line-height:1.7}
+.btn{border:0;border-radius:9px;padding:13px 19px;font-weight:bold;
+background:var(--green);color:#06120a;margin:5px 5px 5px 0}
+.btn.yellow{background:var(--yellow)}
+.btn.outline{background:transparent;border:1px solid var(--green);color:var(--green)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.section-head{margin:35px 0 20px}
+.section-head p{margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);
+border-radius:15px;padding:21px;transition:.2s}
+.card:hover{border-color:var(--green);transform:translateY(-3px)}
+.card .symbol{font-size:31px;margin-bottom:13px}
+.tag{display:inline-block;padding:5px 9px;border-radius:30px;
+font-size:10px;letter-spacing:1px;color:var(--green);
+background:#163221;margin:4px 0}
+.tag.yellow{color:var(--yellow);background:#392f13}
+.card p{font-size:14px}
+.feature{padding:25px;border-radius:16px;
+background:linear-gradient(130deg,#153722,#111b14);
+border:1px solid #31563b}
+.stat{background:var(--panel);border:1px solid var(--line);
+border-radius:13px;padding:19px}
+.stat strong{font-size:27px;color:var(--green);display:block}
+.stat small{color:var(--muted)}
+.progress{height:9px;background:#26332a;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--green);width:0%;transition:.3s}
+input,textarea{background:#0b130e;border:1px solid var(--line);
+color:white;border-radius:9px;padding:12px;width:100%;margin:6px 0}
+textarea{min-height:120px;resize:vertical}
+.lesson{border-left:3px solid var(--green);padding:5px 0 5px 17px;margin:20px 0}
+.question{background:#0b130e;border:1px solid var(--line);
+border-radius:12px;padding:17px;margin:15px 0}
+.option{display:block;padding:10px;margin-top:7px;
+border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.option:hover{border-color:var(--green)}
+footer{border-top:1px solid var(--line);padding:28px;text-align:center;color:var(--muted)}
+a{color:var(--green)}
+.timeline{border-left:2px solid var(--green);margin:20px 0 20px 12px;padding-left:23px}
+.event{position:relative;margin:0 0 25px}
+.event:before{content:"";position:absolute;left:-30px;top:5px;
+width:12px;height:12px;background:var(--yellow);border-radius:50%}
+.book-cover{height:120px;display:grid;place-items:center;
+font-size:45px;border-radius:10px;background:linear-gradient(135deg,#17472b,#101b14)}
+pre{white-space:pre-wrap;background:#050a07;border:1px solid var(--line);
+padding:15px;border-radius:10px;color:var(--green);overflow:auto}
+#pythonCode{min-height:230px;font-family:monospace}
+@media(max-width:650px){
+ .nav{align-items:flex-start}.hero{padding:35px 22px;min-height:350px}
+ nav button{padding:8px;font-size:12px}main{padding:20px 14px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <div class="logo">NEX<span>ORA</span></div>
+  <nav id="navigation">
+   <button class="active" onclick="go('inicio',this)">Inicio</button>
+   <button onclick="go('academia',this)">Academia</button>
+   <button onclick="go('biblioteca',this)">Biblioteca</button>
+   <button onclick="go('historia',this)">Historia</button>
+   <button onclick="go('laboratorio',this)">Laboratorio</button>
+   <button onclick="go('proyectos',this)">Proyectos</button>
+   <button onclick="go('comunidad',this)">Comunidad</button>
+   <button onclick="go('progreso',this)">Mi progreso</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- INICIO -->
+<section id="inicio" class="page active">
+ <div class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">TECNOLOGÍA · CONOCIMIENTO · INNOVACIÓN</div>
+   <h1>EL FUTURO<br>COMIENZA <span>AQUÍ.</span></h1>
+   <p>Explora el mundo tecnológico, aprende a programar, descubre inventos que cambiaron la historia y desarrolla tus propias ideas.</p>
+   <button class="btn" onclick="go('academia')">Explorar academia →</button>
+   <button class="btn outline" onclick="go('historia')">Descubrir la historia</button>
+  </div>
+ </div>
+ <div class="section-head">
+  <div class="eyebrow">BIENVENIDO A NEXORA</div>
+  <h2>Un espacio para <span class="highlight">aprender y crear.</span></h2>
+  <p>Todo lo que necesitas para comenzar tu camino tecnológico.</p>
+ </div>
+ <div class="grid">
+  <div class="card" onclick="go('academia')"><div class="symbol">🎓</div><h3>Academia</h3><p>Aprende programación e inteligencia artificial con cursos y evaluaciones.</p></div>
+  <div class="card" onclick="go('biblioteca')"><div class="symbol">📚</div><h3>Biblioteca</h3><p>Explora libros, guías y recursos para ampliar tus conocimientos.</p></div>
+  <div class="card" onclick="go('historia')"><div class="symbol">⌛</div><h3>Historia tecnológica</h3><p>Conoce los inventos, las ramas y las personas que transformaron el mundo.</p></div>
+  <div class="card" onclick="go('laboratorio')"><div class="symbol">💻</div><h3>Laboratorio</h3><p>Experimenta con código y desarrolla tus habilidades.</p></div>
+  <div class="card" onclick="go('proyectos')"><div class="symbol">🤖</div><h3>Proyectos</h3><p>Descubre ideas de robótica, electrónica e innovación.</p></div>
+  <div class="card" onclick="go('progreso')"><div class="symbol">🏆</div><h3>Mi progreso</h3><p>Consulta tus puntos, avances y cursos completados.</p></div>
+ </div>
+ <div class="feature" style="margin-top:25px">
+  <div class="eyebrow">LECTURA DESTACADA</div>
+  <h2>El conocimiento es el comienzo de toda innovación.</h2>
+  <p>La tecnología no solamente consiste en utilizar dispositivos. También significa comprender problemas, imaginar soluciones y crear herramientas que mejoren la vida de las personas.</p>
+  <button class="btn yellow" onclick="go('biblioteca')">Visitar biblioteca</button>
+ </div>
+</section>
+
+<!-- ACADEMIA -->
+<section id="academia" class="page">
+ <div class="eyebrow">NEXORA ACADEMY</div>
+ <h1>Aprende. Practica. <span>Domina.</span></h1>
+ <p>Selecciona un curso y comienza tu formación tecnológica. Cada curso contiene lecciones, resúmenes y evaluaciones.</p>
+ <div class="grid" id="courseCards"></div>
+</section>
+
+<!-- CURSO -->
+<section id="curso" class="page">
+ <button class="btn outline" onclick="go('academia')">← Volver a Academia</button>
+ <div id="courseContent"></div>
+</section>
+
+<!-- BIBLIOTECA -->
+<section id="biblioteca" class="page">
+ <div class="eyebrow">NEXORA LIBRARY</div>
+ <h1>Una biblioteca para <span>exploradores.</span></h1>
+ <p>Lecturas y recursos para aprender programación, ciencia, inteligencia artificial y tecnología.</p>
+ <input id="bookSearch" placeholder="Buscar un libro o tema..." oninput="filterBooks()">
+ <div class="grid" id="bookGrid"></div>
+ <div class="feature" style="margin-top:25px">
+  <h2>📖 Lectura del día</h2>
+  <h3>¿Qué es el pensamiento computacional?</h3>
+  <p>Es una manera de resolver problemas utilizando ideas propias de la informática: dividir un problema en partes pequeñas, identificar patrones, abstraer información importante y diseñar pasos para encontrar una solución.</p>
+  <p>Este tipo de pensamiento puede utilizarse para programar, organizar tareas, diseñar robots o resolver problemas cotidianos.</p>
+ </div>
+ <div class="section-head"><h2>Tu estantería</h2><p>Marca los recursos que ya has explorado.</p></div>
+ <div id="shelf" class="card"></div>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia" class="page">
+ <div class="eyebrow">NEXORA HISTORY</div>
+ <h1>La historia detrás del <span>futuro.</span></h1>
+ <p>Explora las distintas ramas de la tecnología, sus grandes avances y las personas que hicieron historia.</p>
+ <div class="section-head"><h2>Línea del tiempo tecnológica</h2></div>
+ <div class="timeline">
+  <div class="event"><span class="tag yellow">Siglo XIX</span><h3>Máquinas de cálculo</h3><p>Charles Babbage diseña la máquina analítica. Ada Lovelace desarrolla ideas fundamentales para la programación.</p></div>
+  <div class="event"><span class="tag yellow">Década de 1930–1940</span><h3>Fundamentos de la computación</h3><p>Alan Turing realiza aportes fundamentales a la teoría de la computación y al estudio de las máquinas.</p></div>
+  <div class="event"><span class="tag yellow">Década de 1940–1950</span><h3>Primeras computadoras electrónicas</h3><p>Las computadoras electrónicas comienzan a transformar los cálculos científicos y las tareas de procesamiento.</p></div>
+  <div class="event"><span class="tag yellow">Década de 1960</span><h3>Lenguajes y redes</h3><p>Se desarrollan lenguajes de programación y proyectos de redes que ayudan a construir las bases de internet.</p></div>
+  <div class="event"><span class="tag yellow">Década de 1980</span><h3>La computadora personal</h3><p>Las computadoras personales llegan a más hogares, escuelas y empresas.</p></div>
+  <div class="event"><span class="tag yellow">Década de 1990</span><h3>La World Wide Web</h3><p>Tim Berners-Lee impulsa la web, facilitando el acceso y la publicación de información mediante páginas enlazadas.</p></div>
+  <div class="event"><span class="tag yellow">Siglo XXI</span><h3>La era inteligente</h3><p>Se expanden los teléfonos inteligentes, la computación en la nube, la robótica y la inteligencia artificial generativa.</p></div>
+ </div>
+ <div class="section-head"><h2>Explora las ramas de la tecnología</h2></div>
+ <div class="grid" id="branches"></div>
+ <div class="section-head"><h2>Personas que cambiaron la tecnología</h2><p>Conoce algunas figuras fundamentales de la historia tecnológica.</p></div>
+ <div class="grid" id="people"></div>
+ <div class="feature" style="margin-top:25px">
+  <h2>👩‍💻 Mujeres que cambiaron la tecnología</h2>
+  <p><b>Ada Lovelace:</b> escribió un algoritmo para la máquina analítica de Babbage y es reconocida como pionera de la programación.</p>
+  <p><b>Grace Hopper:</b> contribuyó al desarrollo de lenguajes y herramientas que facilitaron la programación.</p>
+  <p><b>Katherine Johnson:</b> matemática cuyos cálculos fueron esenciales para importantes misiones espaciales.</p>
+  <p><b>Hedy Lamarr:</b> contribuyó, junto con George Antheil, a una técnica de salto de frecuencia que inspiró desarrollos posteriores en comunicaciones inalámbricas.</p>
+  <p><b>Radia Perlman:</b> realizó aportes esenciales a las redes informáticas modernas.</p>
+ </div>
+</section>
+
+<!-- LABORATORIO -->
+<section id="laboratorio" class="page">
+ <div class="eyebrow">NEXORA LAB</div>
+ <h1>Tu espacio para <span>experimentar.</span></h1>
+ <p>Escribe código Python y ejecútalo directamente en el navegador. La primera carga necesita conexión a internet.</p>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+   <h3>🐍 Editor Python</h3><span class="tag">PYTHON 3</span>
+  </div>
+  <textarea id="pythonCode" spellcheck="false"># ¡Bienvenido al laboratorio NEXORA!
+nombre = "Explorador"
+print("Hola,", nombre)
+print("Estoy aprendiendo Python")
+
+for numero in range(1, 6):
+    print("Nivel", numero)</textarea>
+  <button class="btn" onclick="runPython()">▶ Ejecutar código</button>
+  <button class="btn outline" onclick="clearOutput()">Limpiar salida</button>
+  <div class="section-head"><h3>Resultado</h3></div>
+  <pre id="pythonOutput">Tu resultado aparecerá aquí...</pre>
+  <p id="pythonStatus">El motor de Python se carga al ejecutar por primera vez.</p>
+ </div>
+ <div class="section-head"><h2>Desafíos de programación</h2></div>
+ <div class="grid">
+  <div class="card"><span class="tag">RETO 01</span><h3>Tu primer mensaje</h3><p>Escribe un programa que muestre un saludo en pantalla.</p><button class="btn outline" onclick="loadExample(1)">Probar reto</button></div>
+  <div class="card"><span class="tag">RETO 02</span><h3>Calculadora sencilla</h3><p>Crea dos variables numéricas y muestra su suma.</p><button class="btn outline" onclick="loadExample(2)">Probar reto</button></div>
+  <div class="card"><span class="tag">RETO 03</span><h3>Cuenta regresiva</h3><p>Utiliza un ciclo para imprimir números del 5 al 1.</p><button class="btn outline" onclick="loadExample(3)">Probar reto</button></div>
+ </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos" class="page">
+ <div class="eyebrow">NEXORA INNOVATION</div>
+ <h1>Las ideas se convierten en <span>proyectos.</span></h1>
+ <p>La innovación nace cuando combinamos conocimiento, creatividad y experimentación.</p>
+ <div class="grid">
+  <div class="card"><div class="symbol">🤖</div><span class="tag">ROBÓTICA</span><h3>Robots educativos</h3><p>Explora cómo los microcontroladores, motores y sensores permiten construir robots capaces de realizar tareas.</p></div>
+  <div class="card"><div class="symbol">🚗</div><span class="tag">AUTOMATIZACIÓN</span><h3>Vehículos Bluetooth</h3><p>Descubre los principios de control inalámbrico, motores y circuitos utilizados en vehículos educativos.</p></div>
+  <div class="card"><div class="symbol">💻</div><span class="tag">SOFTWARE</span><h3>Desarrollo web</h3><p>Aprende cómo HTML, CSS y JavaScript se combinan para crear plataformas digitales.</p></div>
+  <div class="card"><div class="symbol">🧠</div><span class="tag">INTELIGENCIA ARTIFICIAL</span><h3>Proyectos con IA</h3><p>Conoce aplicaciones de inteligencia artificial para educación, creatividad y resolución de problemas.</p></div>
+  <div class="card"><div class="symbol">🔌</div><span class="tag">ELECTRÓNICA</span><h3>Circuitos inteligentes</h3><p>Investiga componentes electrónicos y cómo se conectan para crear sistemas funcionales.</p></div>
+  <div class="card"><div class="symbol">🌐</div><span class="tag">INNOVACIÓN</span><h3>NEXORA</h3><p>Una plataforma educativa para compartir conocimientos, aprender y explorar el mundo tecnológico.</p></div>
+ </div>
+</section>
+
+<!-- COMUNIDAD -->
+<section id="comunidad" class="page">
+ <div class="eyebrow">NEXORA COMMUNITY</div>
+ <h1>Ideas que conectan <span>personas.</span></h1>
+ <p>Un espacio para proponer ideas, compartir proyectos y sugerir nuevos contenidos para NEXORA.</p>
+ <div class="grid">
+  <div class="card"><div class="symbol">💡</div><h3>Ideas innovadoras</h3><p>Comparte propuestas de proyectos tecnológicos y soluciones creativas.</p></div>
+  <div class="card"><div class="symbol">🧪</div><h3>Retos de la semana</h3><p>Propón desafíos de programación, electrónica y ciencia.</p></div>
+  <div class="card"><div class="symbol">📢</div><h3>Participa</h3><p>Envía sugerencias para mejorar el contenido de la plataforma.</p></div>
+ </div>
+ <div class="card" style="margin-top:20px">
+  <h2>Tu propuesta para NEXORA</h2>
+  <input id="suggestionName" placeholder="Tu nombre (opcional)">
+  <textarea id="suggestionText" placeholder="Escribe tu idea o sugerencia..."></textarea>
+  <button class="btn" onclick="saveSuggestion()">Guardar sugerencia</button>
+  <p id="suggestionStatus">Las sugerencias se guardan localmente en este navegador.</p>
+ </div>
+</section>
+
+<!-- PROGRESO -->
+<section id="progreso" class="page">
+ <div class="eyebrow">TU CAMINO TECNOLÓGICO</div>
+ <h1>Mi <span>progreso.</span></h1>
+ <p>Cada lección completada representa un nuevo paso en tu aprendizaje.</p>
+ <div class="grid">
+  <div class="stat"><strong id="xp">0 XP</strong><small>Puntos acumulados</small></div>
+  <div class="stat"><strong id="completed">0</strong><small>Cursos aprobados</small></div>
+  <div class="stat"><strong id="badges">0</strong><small>Insignias obtenidas</small></div>
+ </div>
+ <div class="section-head"><h2>Avance de aprendizaje</h2></div>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between"><b>Tu avance general</b><b id="percent">0%</b></div>
+  <div class="progress" style="margin:14px 0"><div id="overallBar"></div></div>
+  <p id="progressMessage">Comienza un curso para registrar tu avance.</p>
+ </div>
+ <div class="section-head"><h2>Mis cursos</h2></div>
+ <div id="courseProgress" class="grid"></div>
+ <div class="section-head"><h2>Mis insignias</h2></div>
+ <div id="badgeList" class="grid"></div>
+ <div class="section-head"><h2>Certificado de aprendizaje</h2></div>
+ <div class="card">
+  <p>Al aprobar un curso puedes generar una constancia personal de finalización para imprimir o guardar como PDF.</p>
+  <select id="certificateCourse"></select>
+  <input id="certificateName" placeholder="Nombre del estudiante">
+  <button class="btn yellow" onclick="certificate()">Generar certificado</button>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="logo">NEX<span>ORA</span></div>
+ <p>Explora el conocimiento. Construye el futuro.</p>
+ <small>Proyecto educativo independiente · NEXORA</small>
+</footer>
+
+<script>
+const courses=[
+{
+id:"ia",title:"IA Generativa en la Práctica",level:"Principiante",
+icon:"🧠",description:"Descubre cómo funciona la inteligencia artificial generativa y aprende a utilizarla de manera responsable.",
+lessons:[
+["1. ¿Qué es la inteligencia artificial?",
+"La inteligencia artificial es un área de la informática que desarrolla sistemas capaces de realizar tareas que normalmente requieren capacidades humanas, como reconocer patrones, analizar información o comprender lenguaje.",
+"Un modelo generativo aprende patrones a partir de grandes cantidades de datos y utiliza lo aprendido para producir contenido nuevo. Puede generar texto, imágenes, audio y código. No significa que tenga conciencia o que siempre tenga razón."],
+["2. Cómo comunicarnos con una IA",
+"Una instrucción o prompt es el mensaje que damos a un sistema de inteligencia artificial. Una instrucción clara ayuda a obtener respuestas más útiles.",
+"Un buen prompt incluye contexto, objetivo, detalles y formato esperado. Por ejemplo, en lugar de pedir 'explícame Python', podemos pedir 'explícame las variables de Python con tres ejemplos sencillos y un ejercicio'."],
+["3. Aplicaciones y uso responsable",
+"La IA puede ayudar a estudiar, organizar información, crear ideas, resumir textos y desarrollar proyectos. Es una herramienta de apoyo, no un reemplazo del pensamiento crítico.",
+"Es importante verificar los datos, proteger la información personal, respetar los derechos de autor y reconocer cuándo se utilizó IA. Una respuesta convincente puede contener errores."]
+],
+summary:"La IA generativa crea contenido a partir de patrones aprendidos. Para utilizarla bien debemos escribir instrucciones claras, verificar sus resultados y proteger nuestra información. Su mayor utilidad aparece cuando se combina con creatividad, criterio y responsabilidad.",
+questions:[
+["¿Qué es la IA generativa?",["Un sistema que puede crear contenido nuevo","Un tipo de teclado","Un cable de computadora"],0],
+["¿Cómo se llama la instrucción que damos a una IA?",["Programa físico","Prompt","Monitor"],1],
+["¿Debemos verificar las respuestas de una IA?",["No, siempre son correctas","Solo algunas veces","Sí, pueden contener errores"],2],
+["¿Qué ayuda a mejorar un prompt?",["Contexto y objetivo claros","Escribir palabras al azar","No explicar lo que necesitamos"],0],
+["¿Cuál es un uso responsable?",["Compartir contraseñas","Verificar información y proteger datos","Copiar todo sin revisar"],1]
+]},
+{
+id:"python",title:"Introducción a Python",level:"Principiante",
+icon:"🐍",description:"Comienza a programar desde cero con uno de los lenguajes más utilizados en el mundo.",
+lessons:[
+["1. Primeros pasos en Python",
+"Python es un lenguaje de programación conocido por su sintaxis clara. Se utiliza en desarrollo web, automatización, análisis de datos, ciencia e inteligencia artificial.",
+"Una instrucción print() muestra información en pantalla. Por ejemplo: print('Hola mundo'). Los comentarios comienzan con # y sirven para explicar el código."],
+["2. Variables y decisiones",
+"Una variable es un nombre que permite guardar un valor. Por ejemplo: nombre = 'Ana' y edad = 15. Python reconoce diferentes tipos de datos, como texto, números enteros y números decimales.",
+"Las condiciones permiten tomar decisiones. Una estructura if ejecuta instrucciones cuando una condición es verdadera. También podemos utilizar else para indicar qué hacer cuando no se cumple."],
+["3. Ciclos y funciones",
+"Los ciclos permiten repetir instrucciones. El ciclo for recorre elementos o una secuencia de valores. El ciclo while continúa mientras una condición sea verdadera.",
+"Las funciones agrupan instrucciones bajo un nombre. Se crean con def y pueden recibir datos llamados parámetros. Permiten organizar programas y reutilizar código."]
+],
+summary:"Python es un lenguaje versátil y accesible. Sus fundamentos incluyen mostrar información, utilizar variables, tomar decisiones, repetir instrucciones y crear funciones. La práctica constante ayuda a comprender cómo construir programas.",
+questions:[
+["¿Qué función muestra texto en pantalla?",["input()","print()","open()"],1],
+["¿Cómo se inicia un comentario?",["#","//","**"],0],
+["¿Qué palabra se utiliza para una condición?",["for","def","if"],2],
+["¿Qué estructura permite repetir instrucciones?",["Ciclo","Variable","Comentario"],0],
+["¿Qué palabra permite definir una función?",["class","def","return"],1]
+]},
+{
+id:"cpp",title:"Introducción a C++",level:"Principiante",
+icon:"⚙️",description:"Aprende las bases de C++ y descubre cómo se construyen programas eficientes.",
+lessons:[
+["1. Conociendo C++",
+"C++ es un lenguaje de programación de propósito general. Se utiliza en videojuegos, aplicaciones de alto rendimiento, sistemas y programas que necesitan controlar recursos de manera precisa.",
+"Un programa básico suele incluir bibliotecas, una función main() y las instrucciones que se ejecutarán. La función main es el punto de entrada habitual del programa."],
+["2. Variables y operadores",
+"Las variables almacenan datos. En C++ encontramos tipos como int para números enteros, float para decimales, double para decimales de mayor precisión y string para texto.",
+"Los operadores permiten realizar operaciones matemáticas y comparaciones. Por ejemplo, + suma, - resta, * multiplica, / divide y == compara si dos valores son iguales."],
+["3. Condiciones y ciclos",
+"Las estructuras if y else permiten ejecutar diferentes instrucciones según una condición. Son fundamentales para construir programas que respondan a diferentes situaciones.",
+"Los ciclos for y while permiten repetir instrucciones. Elegir la estructura correcta ayuda a crear programas ordenados y fáciles de comprender."]
+],
+summary:"C++ permite desarrollar aplicaciones eficientes. Para comenzar debemos comprender la estructura de un programa, las variables, los tipos de datos, los operadores, las condiciones y los ciclos.",
+questions:[
+["¿Qué extensión suele utilizar un archivo C++?",[".jpg",".cpp",".mp3"],1],
+["¿Cuál es el punto de entrada habitual de un programa?",["main()","print()","start.html"],0],
+["¿Qué tipo almacena números enteros?",["string","float","int"],2],
+["¿Qué operador compara igualdad?",["=","==","+"],1],
+["¿Qué estructura permite repetir instrucciones?",["for","if","include"],0]
+]}
+];
+
+const books=[
+{title:"Think Python",author:"Allen B. Downey",category:"Python",description:"Una introducción práctica a la programación y al pensamiento computacional.",icon:"🐍",url:"https://greenteapress.com/wp/think-python-3rd-edition/"},
+{title:"Automate the Boring Stuff with Python",author:"Al Sweigart",category:"Python",description:"Aprende a automatizar tareas cotidianas mediante programas en Python.",icon:"⚡",url:"https://automatetheboringstuff.com/"},
+{title:"The Elements of Computing Systems",author:"Noam Nisan y Shimon Schocken",category:"Computación",description:"Una mirada educativa a cómo se construyen los sistemas informáticos.",icon:"🖥️",url:"https://www.nand2tetris.org/"},
+{title:"The C++ Language Tutorial",author:"LearnCpp",category:"C++",description:"Lecciones y ejemplos para aprender C++ paso a paso.",icon:"⚙️",url:"https://www.learncpp.com/"},
+{title:"Elements of AI",author:"Universidad de Helsinki",category:"Inteligencia artificial",description:"Un curso introductorio para comprender los conceptos de inteligencia artificial.",icon:"🧠",url:"https://www.elementsofai.com/"},
+{title:"Computer Science Field Guide",author:"Universidad de Canterbury",category:"Computación",description:"Recurso educativo para explorar conceptos fundamentales de informática.",icon:"🌐",url:"https://www.csfieldguide.org.nz/"}
+];
+
+const branchData=[
+["🖥️","Computación","Estudia los sistemas que procesan información, desde sus componentes físicos hasta el software."],
+["🌐","Internet y redes","Investiga cómo se conectan los dispositivos y cómo viajan los datos por el mundo."],
+["🧠","Inteligencia artificial","Explora sistemas que reconocen patrones, procesan información y generan contenido."],
+["🤖","Robótica","Combina mecánica, electrónica y programación para construir máquinas automatizadas."],
+["💻","Programación","Crea instrucciones y aplicaciones mediante lenguajes como Python, C++ y JavaScript."],
+["🔌","Electrónica","Estudia circuitos, componentes, señales y sistemas eléctricos."],
+["📡","Telecomunicaciones","Investiga cómo se transmite información mediante radio, fibra óptica y redes móviles."],
+["🔐","Ciberseguridad","Aprende a proteger sistemas, dispositivos y datos frente a riesgos digitales."],
+["🛰️","Tecnología espacial","Conoce satélites, exploración espacial y sistemas de comunicación."],
+["🧬","Biotecnología","Explora cómo la tecnología y la biología se combinan para resolver problemas."]
+];
+
+const peopleData=[
+["Ada Lovelace","Pionera de la programación. Escribió un algoritmo pensado para la máquina analítica de Babbage."],
+["Alan Turing","Matemático que realizó aportes fundamentales a la computación teórica y la inteligencia artificial."],
+["Charles Babbage","Diseñó máquinas mecánicas de cálculo y una propuesta de máquina programable."],
+["Grace Hopper","Pionera de la informática y del desarrollo de lenguajes de programación."],
+["Tim Berners-Lee","Inventor de la World Wide Web, que facilitó la publicación y conexión de documentos en internet."],
+["Katherine Johnson","Matemática cuyos cálculos contribuyeron a misiones espaciales de la NASA."],
+["Dennis Ritchie","Creador del lenguaje C y co-creador de Unix."],
+["Radia Perlman","Ingeniera reconocida por sus aportes fundamentales al funcionamiento de redes informáticas."]
+];
+
+let state=JSON.parse(localStorage.getItem("nexoraState")||'{"xp":0,"completed":[],"scores":{},"read":[],"lessons":{}}');
+let currentCourse=null;
+let currentStep=0;
+
+function save(){localStorage.setItem("nexoraState",JSON.stringify(state))}
+function go(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else{
+  const match=[...document.querySelectorAll("nav button")].find(b=>b.getAttribute("onclick")?.includes("'"+id+"'"));
+  if(match)match.classList.add("active");
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="progreso")renderProgress();
+ if(id==="biblioteca")renderShelf();
+}
+function renderCourses(){
+ document.getElementById("courseCards").innerHTML=courses.map(c=>{
+ let done=state.completed.includes(c.id);
+ let percent=state.lessons[c.id]||0;
+ return `<div class="card">
+ <div class="symbol">${c.icon}</div><span class="tag">${c.level}</span>
+ <h3>${c.title}</h3><p>${c.description}</p>
+ <div class="progress"><div style="width:${done?100:percent/(c.lessons.length+1)*100}%"></div></div>
+ <p>${done?"Curso aprobado":percent+" de "+(c.lessons.length+1)+" etapas completadas"}</p>
+ <button class="btn" onclick="openCourse('${c.id}')">${done?"Repasar curso":"Comenzar curso →"}</button>
+ </div>`;
+ }).join("");
+}
+function openCourse(id){
+ currentCourse=courses.find(c=>c.id===id);currentStep=0;
+ renderCourse();go("curso");
+}
+function renderCourse(){
+ const c=currentCourse;if(!c)return;
+ const done=state.completed.includes(c.id);
+ let html=`<div class="eyebrow">${c.level} · NEXORA ACADEMY</div>
+ <h1>${c.icon} ${c.title}</h1><p>${c.description}</p>
+ <div class="progress"><div style="width:${done?100:(state.lessons[c.id]||0)/(c.lessons.length+1)*100}%"></div></div>`;
+ if(currentStep<c.lessons.length){
+  const l=c.lessons[currentStep];
+  html+=`<div class="card" style="margin-top:20px">
+  <span class="tag">LECCIÓN ${currentStep+1} DE ${c.lessons.length}</span>
+  <h2>${l[0]}</h2><div class="lesson"><p>${l[1]}</p><p>${l[2]}</p></div>
+  <button class="btn" onclick="nextStep()">Marcar lección como leída →</button>
+  </div>`;
+ }else if(currentStep===c.lessons.length){
+  html+=`<div class="card" style="margin-top:20px"><span class="tag yellow">RESUMEN DEL CURSO</span>
+  <h2>Lo que has aprendido</h2><p>${c.summary}</p>
+  <button class="btn yellow" onclick="nextStep()">Ir a la evaluación →</button></div>`;
+ }else{
+  html+=`<div class="card" style="margin-top:20px"><span class="tag">EVALUACIÓN FINAL</span>
+  <h2>Comprueba tus conocimientos</h2><p>Responde las cinco preguntas. Necesitas al menos 4 respuestas correctas para aprobar.</p>
+  <form id="examForm">${c.questions.map((q,i)=>`<div class="question"><b>${i+1}. ${q[0]}</b>
+  ${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" style="width:auto" required> ${o}</label>`).join("")}</div>`).join("")}
+  <button class="btn yellow" type="submit">Enviar evaluación</button></form>
+  <div id="examResult"></div></div>`;
+ }
+ document.getElementById("courseContent").innerHTML=html;
+ if(currentStep>c.lessons.length){
+  document.getElementById("examForm").addEventListener("submit",submitExam);
+ }
+}
+function nextStep(){
+ if(currentStep<currentCourse.lessons.length){
+  currentStep++;
+  state.lessons[currentCourse.id]=Math.max(state.lessons[currentCourse.id]||0,currentStep);
+  state.xp+=10;save();
+ }else currentStep++;
+ renderCourse();
+}
+function submitExam(e){
+ e.preventDefault();
+ const c=currentCourse;let score=0;
+ c.questions.forEach((q,i)=>{
+ const answer=document.querySelector(`input[name="q${i}"]:checked`);
+ if(answer&&Number(answer.value)===q[2])score++;
+ });
+ state.scores[c.id]=Math.max(state.scores[c.id]||0,score);
+ if(score>=4&&!state.completed.includes(c.id)){
+  state.completed.push(c.id);state.xp+=100;
+ }
+ save();
+ document.getElementById("examResult").innerHTML=
+ `<div class="feature"><h2>${score>=4?"¡Excelente trabajo! 🏆":"¡Buen intento! 💪"}</h2>
+ <h3>Resultado: ${score} / 5</h3>
+ <p>${score>=4?"Has aprobado el curso y recibido 100 puntos de experiencia.":"Necesitas 4 respuestas correctas. Puedes revisar las lecciones y volver a intentarlo."}</p>
+ <button class="btn" onclick="go('progreso')">Ver mi progreso</button>
+ <button class="btn outline" onclick="currentStep=0;renderCourse()">Repasar curso</button></div>`;
+ renderCourses();
+}
+function renderBooks(){
+ document.getElementById("bookGrid").innerHTML=books.map((b,i)=>`
+ <div class="card book" data-search="${(b.title+b.author+b.category).toLowerCase()}">
+ <div class="book-cover">${b.icon}</div><span class="tag">${b.category}</span>
+ <h3>${b.title}</h3><p>${b.author}</p><p>${b.description}</p>
+ <button class="btn outline" onclick="markRead(${i})">Marcar como leído</button>
+ <a class="btn" style="display:inline-block;text-decoration:none" href="${b.url}" target="_blank" rel="noopener">Abrir recurso ↗</a>
+ </div>`).join("");
+ renderShelf();
+}
+function filterBooks(){
+ const q=document.getElementById("bookSearch").value.toLowerCase();
+ document.querySelectorAll(".book").forEach(b=>b.style.display=b.dataset.search.includes(q)?"block":"none");
+}
+function markRead(i){
+ if(!state.read.includes(i)){state.read.push(i);state.xp+=10;save()}
+ renderShelf();
+}
+function renderShelf(){
+ const el=document.getElementById("shelf");if(!el)return;
+ el.innerHTML=state.read.length?state.read.map(i=>`📖 ${books[i].title}`).join("<br>"):"Todavía no has guardado lecturas como terminadas. ¡Comienza con una!";
+}
+function renderHistory(){
+ document.getElementById("branches").innerHTML=branchData.map(b=>`<div class="card"><div class="symbol">${b[0]}</div><h3>${b[1]}</h3><p>${b[2]}</p></div>`).join("");
+ document.getElementById("people").innerHTML=peopleData.map(p=>`<div class="card"><div class="symbol">👤</div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join("");
+}
+function renderProgress(){
+ document.getElementById("xp").textContent=state.xp+" XP";
+ document.getElementById("completed").textContent=state.completed.length;
+ document.getElementById("badges").textContent=state.completed.length+Math.floor(state.xp/50);
+ const percent=Math.round(state.completed.length/courses.length*100);
+ document.getElementById("percent").textContent=percent+"%";
+ document.getElementById("overallBar").style.width=percent+"%";
+ document.getElementById("progressMessage").textContent=percent===100?"¡Has completado todos los cursos!": "Continúa aprendiendo para completar tu formación.";
+ document.getElementById("courseProgress").innerHTML=courses.map(c=>{
+ const done=state.completed.includes(c.id);
+ return `<div class="card"><h3>${c.icon} ${c.title}</h3><span class="tag">${done?"APROBADO":"EN PROGRESO"}</span>
+ <p>Mejor resultado: ${state.scores[c.id]??"Sin examen"} ${state.scores[c.id]!==undefined?"/ 5":""}</p>
+ <div class="progress"><div style="width:${done?100:(state.lessons[c.id]||0)/(c.lessons.length+1)*100}%"></div></div></div>`;
+ }).join("");
+ let earned=[];
+ if(state.xp>=10)earned.push(["🌱","Primeros pasos","Has comenzado tu aprendizaje"]);
+ if(state.xp>=50)earned.push(["📚","Explorador","Has acumulado 50 XP"]);
+ if(state.completed.length>=1)earned.push(["🏅","Primer curso","Has aprobado un curso"]);
+ if(state.completed.length>=3)earned.push(["🏆","Maestro NEXORA","Has aprobado los tres cursos"]);
+ document.getElementById("badgeList").innerHTML=earned.length?earned.map(b=>`<div class="card"><div class="symbol">${b[0]}</div><h3>${b[1]}</h3><p>${b[2]}</p></div>`).join(""):"<div class='card'>Tus primeras insignias te esperan. ¡Comienza a aprender!</div>";
+ document.getElementById("certificateCourse").innerHTML=courses.map(c=>`<option value="${c.id}">${c.title}</option>`).join("");
+}
+function certificate(){
+ const id=document.getElementById("certificateCourse").value;
+ const c=courses.find(x=>x.id===id);
+ const name=document.getElementById("certificateName").value.trim();
+ if(!name){alert("Escribe el nombre del estudiante.");return}
+ if(!state.completed.includes(id)){alert("Primero debes aprobar este curso.");return}
+ const w=window.open("","_blank");
+ if(!w){alert("Permite las ventanas emergentes para generar el certificado.");return}
+ w.document.write(`<html><head><title>Constancia NEXORA</title><style>
+ body{font-family:Georgia;text-align:center;padding:65px;color:#183522}
+ .box{border:8px double #23894b;padding:45px;min-height:400px}
+ h1{font-size:38px;color:#23894b}h2{font-size:28px}
+ </style></head><body><div class="box">
+ <h1>NEXORA</h1><h2>CONSTANCIA DE FINALIZACIÓN</h2>
+ <p>Se reconoce que</p><h2>${escapeText(name)}</h2>
+ <p>ha completado satisfactoriamente el curso</p>
+ <h2>${escapeText(c.title)}</h2>
+ <p>Plataforma educativa NEXORA</p><p>Fecha: ${new Date().toLocaleDateString()}</p>
+ <p>Documento de reconocimiento personal de aprendizaje.</p>
+ <button onclick="window.print()">Imprimir / Guardar PDF</button>
+ </div></body></html>`);
+ w.document.close();
+}
+function escapeText(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let pyodide=null;
+async function runPython(){
+ const output=document.getElementById("pythonOutput");
+ const status=document.getElementById("pythonStatus");
+ output.textContent="Ejecutando...";
+ try{
+  if(!pyodide){
+   status.textContent="Cargando Python por primera vez...";
+   const script=document.createElement("script");
+   script.src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";
+   document.head.appendChild(script);
+   await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject});
+   pyodide=await loadPyodide();
+  }
+  let result="";
+  pyodide.setStdout({batched:s=>result+=s+"\n"});
+  pyodide.setStderr({batched:s=>result+=s+"\n"});
+  await pyodide.runPythonAsync(document.getElementById("pythonCode").value);
+  output.textContent=result||"Programa ejecutado sin mostrar resultados.";
+  status.textContent="Ejecución completada.";
+ }catch(err){
+  output.textContent=String(err);
+  status.textContent="No se pudo ejecutar. Comprueba tu conexión e intenta de nuevo.";
+ }
+}
+function clearOutput(){document.getElementById("pythonOutput").textContent="Salida limpia."}
+function loadExample(n){
+ const examples=[
+ 'print("Hola, explorador de NEXORA!")',
+ 'numero1 = 12\nnumero2 = 8\nresultado = numero1 + numero2\nprint("La suma es:", resultado)',
+ 'for numero in range(5, 0, -1):\n    print(numero)\nprint("¡Despegue!")'
+ ];
+ document.getElementById("pythonCode").value=examples[n-1];
+}
+function saveSuggestion(){
+ const text=document.getElementById("suggestionText").value.trim();
+ if(!text){alert("Escribe primero tu sugerencia.");return}
+ const suggestions=JSON.parse(localStorage.getItem("nexoraSuggestions")||"[]");
+ suggestions.push({name:document.getElementById("suggestionName").value.trim(),text,date:new Date().toLocaleDateString()});
+ localStorage.setItem("nexoraSuggestions",JSON.stringify(suggestions));
+ document.getElementById("suggestionText").value="";
+ document.getElementById("suggestionStatus").textContent="¡Sugerencia guardada en este navegador!";
+}
+renderCourses();
+renderBooks();
+renderHistory();
+renderProgress();
+</script>
+</body>
+</html>
